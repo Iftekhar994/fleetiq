@@ -1,0 +1,5 @@
+# Preserve authoritative PDF bytes and treat them as binary.
+*.pdf binary
+
+# Stock MVC vendor asset: retain upstream whitespace without reformatting.
+src/FleetIQ.Web/wwwroot/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js -whitespace
