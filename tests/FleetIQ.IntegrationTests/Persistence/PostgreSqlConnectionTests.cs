@@ -21,27 +21,7 @@ public class PostgreSqlConnectionTests
         // Do not let provider, connection, configuration or disposal exceptions disclose secrets.
         try
         {
-            var connection = new NpgsqlConnectionStringBuilder
-            {
-                Host = "localhost",
-                Port = 5432,
-                Database = "fleetiq_test",
-                Username = "fleetiq_test_user",
-                Password = password,
-                Timeout = 5,
-                CommandTimeout = 5,
-                Pooling = false,
-                IncludeErrorDetail = false,
-                PersistSecurityInfo = false
-            };
-            var configuration = new ConfigurationBuilder()
-                .AddInMemoryCollection(new Dictionary<string, string?>
-                {
-                    ["ConnectionStrings:FleetIQ"] = connection.ConnectionString
-                })
-                .Build();
-            var services = new ServiceCollection();
-            services.AddInfrastructure(configuration);
+            var services = TestDatabase.CreateServices();
             await using var provider = services.BuildServiceProvider(new ServiceProviderOptions
             {
                 ValidateScopes = true,

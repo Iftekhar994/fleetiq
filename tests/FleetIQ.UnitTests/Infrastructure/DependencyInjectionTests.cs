@@ -22,6 +22,7 @@ public class DependencyInjectionTests
             ["Unrelated:Secret"] = "synthetic-marker-never-a-real-secret"
         });
         var services = new ServiceCollection();
+        services.AddLogging();
 
         // Act
         var exception = Assert.Throws<InvalidOperationException>(
@@ -50,6 +51,7 @@ public class DependencyInjectionTests
             ["ConnectionStrings:FleetIQ"] = connectionString
         });
         var services = new ServiceCollection();
+        services.AddLogging();
 
         // Act
         var exception = Assert.Throws<InvalidOperationException>(
@@ -68,6 +70,7 @@ public class DependencyInjectionTests
     {
         // Arrange
         var services = new ServiceCollection();
+        services.AddLogging();
         var configuration = CreateConfiguration(new Dictionary<string, string?>
         {
             ["ConnectionStrings:FleetIQ"] = SyntheticConnection
@@ -95,6 +98,7 @@ public class DependencyInjectionTests
     {
         // Arrange
         var services = new ServiceCollection();
+        services.AddLogging();
         services.AddInfrastructure(CreateConfiguration(new Dictionary<string, string?>
         {
             ["ConnectionStrings:FleetIQ"] = SyntheticConnection
