@@ -1,0 +1,31 @@
+@model FleetIQ.Web.Models.Account.LoginInput
+@{ ViewData["Title"] = "Sign In"; }
+<div class="row justify-content-center py-4">
+    <section class="col-12 col-md-7 col-lg-5" aria-labelledby="login-heading">
+        <div class="card shadow-sm p-4">
+            <p class="fw-bold" style="color:#14243C">FleetIQ</p>
+            <h1 id="login-heading" class="h3">Welcome back</h1>
+            <form asp-controller="Account" asp-action="Login" method="post">
+                <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" maxlength="256" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="input-group">
+                        <input id="Password" name="Password" type="password" class="form-control" autocomplete="current-password" maxlength="1024" required />
+                        <button id="toggle-password" class="btn btn-outline-secondary" type="button" aria-controls="Password" aria-pressed="false">Show password</button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100" style="background-color:#2563EB">Sign In</button>
+            </form>
+        </div>
+    </section>
+</div>
+@section Scripts {
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}

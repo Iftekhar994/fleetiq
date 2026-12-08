@@ -8,7 +8,7 @@ namespace FleetIQ.IntegrationTests.Persistence;
 
 internal static class TestDatabase
 {
-    internal static ServiceCollection CreateServices()
+    internal static string CreateConnectionString()
     {
         var password = Environment.GetEnvironmentVariable("FLEETIQ_TEST_DB_PASSWORD");
         if (string.IsNullOrWhiteSpace(password))
@@ -21,10 +21,15 @@ internal static class TestDatabase
             IncludeErrorDetail = false, PersistSecurityInfo = false,
             Options = "-c search_path=public"
         };
+        return connection.ConnectionString;
+    }
+
+    internal static ServiceCollection CreateServices(string? connectionString = null)
+    {
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddInfrastructure(new ConfigurationBuilder().AddInMemoryCollection(
-            new Dictionary<string, string?> { ["ConnectionStrings:FleetIQ"] = connection.ConnectionString }).Build());
+            new Dictionary<string, string?> { ["ConnectionStrings:FleetIQ"] = (connectionString ?? CreateConnectionString()) }).Build());
         return services;
     }
 }

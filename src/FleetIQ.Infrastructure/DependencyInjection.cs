@@ -22,6 +22,9 @@ public static class DependencyInjection
                 "Required configuration 'ConnectionStrings:FleetIQ' is missing or empty.");
         }
 
+        services.AddScoped<FleetIQ.Application.Identity.IAccountAuthentication, AccountAuthentication>();
+        services.AddScoped<InitialManagerProvisioning>();
+        services.AddSingleton<LoginTimingProtection>();
         services.AddDbContext<FleetIQDbContext>(options => options.UseNpgsql(connectionString));
 
         services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
@@ -42,6 +45,8 @@ public static class DependencyInjection
 
         services.ConfigureApplicationCookie(options =>
         {
+            options.LoginPath = "/Account/Login";
+            options.AccessDeniedPath = "/Account/AccessDenied";
             options.Cookie.Name = "__Host-FleetIQ.Auth";
             options.Cookie.HttpOnly = true;
             options.Cookie.SecurePolicy = CookieSecurePolicy.Always;

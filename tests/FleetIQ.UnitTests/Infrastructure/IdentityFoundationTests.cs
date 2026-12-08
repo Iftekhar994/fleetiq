@@ -26,6 +26,19 @@ public class IdentityFoundationTests
     }
 
     [Fact]
+    public void LoginServices_ResolveWithValidatedScopesAndSafeCookiePaths()
+    {
+        using var provider = CreateProvider();
+        Assert.NotNull(provider.GetRequiredService<LoginTimingProtection>());
+        using var scope = provider.CreateScope();
+        Assert.IsType<AccountAuthentication>(scope.ServiceProvider.GetRequiredService<FleetIQ.Application.Identity.IAccountAuthentication>());
+        var cookie = scope.ServiceProvider.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>()
+            .Get(IdentityConstants.ApplicationScheme);
+        Assert.Equal("/Account/Login", cookie.LoginPath.Value);
+        Assert.Equal("/Account/AccessDenied", cookie.AccessDeniedPath.Value);
+    }
+
+    [Fact]
     public void IdentityModel_UsesUuidKeysAndPreservesSecurityRelationships()
     {
         using var provider = CreateProvider();
